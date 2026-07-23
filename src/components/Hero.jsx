@@ -29,7 +29,7 @@ export default function Hero({ onOpenAppointment }) {
           filter: 'brightness(1.08) contrast(1.08) saturate(1.1)'
         }}
       >
-        <source src="/videos/smile12.mp4" type="video/mp4" />
+        <source src={`${import.meta.env.BASE_URL}videos/smile12.mp4`} type="video/mp4" />
         Your browser does not support the video tag.
       </video>
 

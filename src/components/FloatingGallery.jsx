@@ -7,6 +7,13 @@ export default function FloatingGallery() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [imageErrorMap, setImageErrorMap] = useState({});
 
+  const getAssetUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http://') || url.startsWith('https://')) return url;
+    const cleanPath = url.startsWith('/') ? url.slice(1) : url;
+    return `${import.meta.env.BASE_URL}${cleanPath}`;
+  };
+
   // Filter photos based on active tab
   const filteredPhotos = clinicData.photos.filter(photo => {
     if (selectedFolder === 'All') return true;
@@ -107,7 +114,7 @@ export default function FloatingGallery() {
                 onClick={() => setLightboxIndex(idx % filteredPhotos.length)}
               >
                 <img
-                  src={displayUrl}
+                  src={getAssetUrl(displayUrl)}
                   alt={photo.alt || `Ever Smile Dental Clinic Khammam Photo ${idx + 1}`}
                   onError={() => handleImageError(photo.url, idx)}
                   loading="lazy"
@@ -197,7 +204,7 @@ export default function FloatingGallery() {
           {/* Lightbox Image Box */}
           <div className="lightbox-img-wrapper" onClick={(e) => e.stopPropagation()}>
             <img
-              src={imageErrorMap[lightboxIndex] || filteredPhotos[lightboxIndex].url}
+              src={getAssetUrl(imageErrorMap[lightboxIndex] || filteredPhotos[lightboxIndex].url)}
               alt={filteredPhotos[lightboxIndex].alt || "Clinic detail"}
             />
             <div style={{

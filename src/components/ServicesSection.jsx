@@ -6,6 +6,13 @@ export default function ServicesSection({ onOpenAppointment }) {
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedService, setSelectedService] = useState(null);
 
+  const getAssetUrl = (url) => {
+    if (!url) return '';
+    if (url.startsWith('http://') || url.startsWith('https://')) return url;
+    const cleanPath = url.startsWith('/') ? url.slice(1) : url;
+    return `${import.meta.env.BASE_URL}${cleanPath}`;
+  };
+
   const categories = ['All', 'Treatment', 'Services', 'Procedures', 'Surgery', 'Specialized'];
 
   const filteredServices = clinicData.services.filter(s => {
@@ -101,7 +108,7 @@ export default function ServicesSection({ onOpenAppointment }) {
                   background: '#071527'
                 }}>
                   <img
-                    src={service.image}
+                    src={getAssetUrl(service.image)}
                     alt={service.title}
                     style={{
                       width: '100%',
@@ -201,7 +208,7 @@ export default function ServicesSection({ onOpenAppointment }) {
             {selectedService.image && (
               <div style={{ position: 'relative', height: '240px', background: '#071527' }}>
                 <img
-                  src={selectedService.image}
+                  src={getAssetUrl(selectedService.image)}
                   alt={selectedService.title}
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
